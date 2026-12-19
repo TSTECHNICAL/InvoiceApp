@@ -14,15 +14,16 @@ export const viewport = {
 };
 
 import ApiRedirector from "../components/ApiRedirector";
+import { AuthProvider } from "../context/AuthContext";
+import "./globals.css";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
         <ApiRedirector />
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
 }
-
