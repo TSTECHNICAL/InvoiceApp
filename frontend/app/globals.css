@@ -1,0 +1,212 @@
+/* Make sure bootstrap is installed: npm install bootstrap */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --pti-bg: #f8f9fa;
+  --pti-surface: #ffffff;
+  --pti-border: #dee2e6;
+  --pti-primary: #0d6efd;
+  --pti-text: #212529;
+  --pti-muted: #6c757d;
+}
+
+html,
+body {
+  background-color: var(--pti-bg);
+  color: var(--pti-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Lightweight AppShell Layout */
+.pti-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  transition: width 0.2s ease;
+  background-color: var(--pti-surface);
+  border-right: 1px solid var(--pti-border);
+  z-index: 1030;
+}
+
+.pti-sidebar.collapsed {
+  width: 72px;
+}
+
+.pti-sidebar .nav-link {
+  color: var(--pti-muted);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pti-sidebar .nav-link:hover {
+  background-color: #f1f3f5;
+  color: var(--pti-text);
+}
+
+.pti-sidebar .nav-link.active {
+  background-color: #e7f1ff;
+  color: var(--pti-primary);
+}
+
+.pti-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+}
+
+.pti-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  max-width: 85vw;
+  background: var(--pti-surface);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.pti-upload-box {
+  border: 1px dashed #adb5bd;
+  border-radius: 0.5rem;
+  background-color: #f8f9fa;
+  padding: 1rem;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pti-upload-box:hover {
+  border-color: var(--pti-primary);
+  background-color: #f1f5ff;
+}
+
+.pti-img-preview {
+  max-height: 90px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Mobile Responsiveness for Print Preview */
+@media screen and (max-width: 768px) {
+  .print-preview-container {
+    padding: 1rem !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-preview-header,
+  .print-preview-flex {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  .print-preview-company-info,
+  .print-preview-invoice-info {
+    max-width: 100% !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  .print-preview-table {
+    font-size: 11px !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: relative;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+.print-preview-container {
+  width: 100%;
+  max-width: 21cm;
+  margin: 0 auto;
+  padding: 1.5cm;
+  background: #ffffff;
+  border: 1px solid var(--pti-border);
+  border-radius: 0.5rem;
+}
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+.toast-slide-in {
+  animation: toast-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.toast-progress {
+  width: 100%;
+  animation-name: toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-slide-in,
+  .toast-progress {
+    animation: none;
+  }
+}
