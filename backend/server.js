@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import { connectDB } from "./config/db.js";
 import path from "path";
+import { connectDB } from "./config/db.js";
 import authRouter from "./routes/authRouter.js";
 import invoiceRouter from "./routes/invoiceRouter.js";
 import businessProfileRouter from "./routes/businessProfileRouter.js";
@@ -10,7 +10,7 @@ import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
 import adminRouter from "./routes/adminRouter.js";
 
 const app = express();
-const port = 4000;
+const port = process.env.PORT || 4000;
 
 // MIDDLEWARE
 app.use(
