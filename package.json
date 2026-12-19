@@ -2,7 +2,7 @@
   "name": "prompttoinvoice",
   "version": "1.0.0",
   "description": "AI-Powered Invoice Generator for US/Europe Market",
-  ""scripts": {
+  "scripts": {
   "dev": "node server.js",
   "dev:backend": "cd backend && npm start",
   "dev:frontend": "cd frontend && npm run dev",
