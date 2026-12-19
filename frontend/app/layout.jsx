@@ -13,12 +13,17 @@ export const viewport = {
   initialScale: 1,
 };
 
+import ApiRedirector from "../components/ApiRedirector";
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <ApiRedirector />
+        {children}
       </body>
     </html>
+  );
+}
   );
 }
