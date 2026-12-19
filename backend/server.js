@@ -8,16 +8,22 @@ import invoiceRouter from "./routes/invoiceRouter.js";
 import businessProfileRouter from "./routes/businessProfileRouter.js";
 import aiInvoiceRouter from "./routes/aiInvoiceRouter.js";
 import adminRouter from "./routes/adminRouter.js";
-import cors from "cors"; // or: const cors = require("cors");
+
+const app = express();
+const port = process.env.PORT || 4000;
 
 const allowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:5173",
-  "https://invoiceapp-1-g5nq.onrender.com",
-  process.env.FRONTEND_URL,
-]
-  .filter(Boolean)
-  .map((url) => url.trim().replace(/\/+$/, ""));
+  ...new Set(
+    [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://invoiceapp-1-g5nq.onrender.com",
+      process.env.FRONTEND_URL,
+    ]
+      .filter(Boolean)
+      .map((url) => url.trim().replace(/\/+$/, ""))
+  ),
+];
 
 const corsOptions = {
   origin: allowedOrigins,
@@ -27,17 +33,8 @@ const corsOptions = {
   optionsSuccessStatus: 204,
 };
 
-app.use(cors(corsOptions));
-const app = express();
-const port = process.env.PORT || 4000;
-
 // MIDDLEWARE
-app.use(
-  cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"],
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ limit: "20mb", extended: true }));
 
